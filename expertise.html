@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Our Expertise - Trionova Corp. Specialized Digital Services">
+  <title>Our Expertise - Trionova Corp.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #2563eb;
+      --accent-light: #e0e7ff;
+      --bg: #f9fafb;
+      --text: #1e293b;
+      --card-bg: #fff;
+      --border: #e5e7eb;
+      --radius: 14px;
+      --shadow: 0 4px 24px rgba(37,99,235,0.07);
+    }
+    
+    [data-theme="dark"] {
+      --accent: #3b82f6;
+      --accent-light: #1e3a8a;
+      --bg: #0f172a;
+      --text: #f1f5f9;
+      --card-bg: #1e293b;
+      --border: #334155;
+      --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      scroll-behavior: smooth;
+    }
+    header {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0 22px 0;
+    }
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+    }
+    nav ul {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    nav ul li a {
+      color: var(--text);
+      font-size: 1.08rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: border 0.2s, color 0.2s;
+    }
+    nav ul li a:hover {
+      border-bottom: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    
+    .dark-mode-toggle {
+      background: none;
+      border: 2px solid var(--border);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 20px;
+      color: var(--text);
+    }
+    
+    .dark-mode-toggle:hover {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      transform: scale(1.1);
+    }
+    
+    .dark-mode-toggle .moon-icon {
+      display: none;
+    }
+    
+    [data-theme="dark"] .dark-mode-toggle .sun-icon {
+      display: none;
+    }
+    
+    [data-theme="dark"] .dark-mode-toggle .moon-icon {
+      display: block;
+    }
+    .hero-section {
+      background: linear-gradient(120deg, var(--accent-light) 60%, var(--bg) 100%);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0 0 var(--radius) var(--radius);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 60px;
+    }
+    .hero-content {
+      text-align: center;
+      z-index: 2;
+      position: relative;
+      padding: 60px 0 50px 0;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -120px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+      opacity: 0.13;
+      z-index: 1;
+    }
+    .hero-content h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 18px;
+      letter-spacing: -1px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      color: #334155;
+      margin-bottom: 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    section {
+      margin: 70px 0;
+    }
+    h2 {
+      font-size: 2.1rem;
+      color: var(--accent);
+      margin-bottom: 38px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.5px;
+    }
+    /* Expertise Section */
+    .skills-grid {
+      display: flex;
+      gap: 38px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .skill-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 24px 28px 24px;
+      width: 280px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .skill-item:hover {
+      box-shadow: 0 8px 32px rgba(37,99,235,0.13);
+      transform: translateY(-4px) scale(1.03);
+    }
+    .skill-item h3 {
+      color: var(--accent);
+      font-size: 1.3rem;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+    .skill-item p {
+      font-size: 1rem;
+      color: #475569;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .skill-item svg {
+      width: 60px;
+      height: 60px;
+      margin-bottom: 20px;
+      fill: var(--accent);
+    }
+    .skill-item .features {
+      text-align: left;
+      margin-top: 16px;
+    }
+    .skill-item .features h4 {
+      color: var(--accent);
+      font-size: 1rem;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .skill-item .features ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .skill-item .features li {
+      color: #64748b;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      padding-left: 16px;
+      position: relative;
+    }
+    .skill-item .features li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: bold;
+    }
+    /* Footer */
+    footer {
+      background: var(--accent);
+      color: #fff;
+      padding: 38px 0 18px 0;
+      border-radius: var(--radius) var(--radius) 0 0;
+      margin-top: 70px;
+    }
+    .footer-content {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 38px;
+      max-width: 1200px;
+      margin: 0 auto 18px auto;
+    }
+    .footer-col {
+      flex: 1 1 220px;
+      min-width: 180px;
+    }
+    .footer-col h3 {
+      color: #fff;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+    }
+    .footer-col ul li a {
+      color: #c7d2fe;
+      text-decoration: none;
+      font-size: 0.98rem;
+    }
+    .footer-col ul li a:hover {
+      text-decoration: underline;
+      color: #fff;
+    }
+    .social-links a {
+      color: #c7d2fe;
+      margin-right: 18px;
+      font-size: 1rem;
+      text-decoration: none;
+    }
+    .social-links a:hover {
+      color: #fff;
+    }
+    .copyright {
+      text-align: center;
+      font-size: 0.95rem;
+      color: #c7d2fe;
+      border-top: 1px solid #3b82f6;
+      padding-top: 12px;
+    }
+    /* Modern pill dark mode toggle styles */
+    .dark-mode-toggle-pill {
+      background: var(--border);
+      border: none;
+      border-radius: 999px;
+      width: 54px;
+      height: 28px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.3s;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+      outline: none;
+    }
+    .dark-mode-toggle-pill:focus {
+      box-shadow: 0 0 0 2px var(--accent-light);
+    }
+    .toggle-track {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+      background: transparent;
+      border-radius: 999px;
+      transition: background 0.3s;
+    }
+    .toggle-thumb {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 20px;
+      height: 20px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: 0 2px 8px rgba(37,99,235,0.10);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: left 0.3s, background 0.3s, color 0.3s;
+      color: #fbbf24;
+      z-index: 2;
+    }
+    .toggle-icon {
+      position: absolute;
+      left: 1px;
+      top: 1px;
+      width: 18px;
+      height: 18px;
+      opacity: 1;
+      transition: opacity 0.3s;
+    }
+    .toggle-icon.moon {
+      opacity: 0;
+    }
+    [data-theme="dark"] .dark-mode-toggle-pill {
+      background: var(--accent-light);
+    }
+    [data-theme="dark"] .toggle-thumb {
+      left: 30px;
+      background: #1e293b;
+      color: #60a5fa;
+    }
+    [data-theme="dark"] .toggle-icon.sun {
+      opacity: 0;
+    }
+    [data-theme="dark"] .toggle-icon.moon {
+      opacity: 1;
+    }
+    @media (max-width: 900px) {
+      .skills-grid, .footer-content {
+        flex-direction: column;
+        align-items: center;
+      }
+      .skill-item {
+        width: 90%;
+        max-width: 350px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container navbar">
+      <div class="logo">Trionova Corp.</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="projects.html">Our Projects</a></li>
+          <li><a href="works.html">Our Works</a></li>
+          <li><a href="expertise.html">Expertise</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <button id="darkModeToggle" class="dark-mode-toggle-pill" title="Toggle Dark Mode" aria-label="Toggle dark mode">
+              <span class="toggle-track">
+                <span class="toggle-thumb">
+                  <svg class="toggle-icon sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                  <svg class="toggle-icon moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z"/></svg>
+                </span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero-section">
+      <div class="container hero-content">
+        <h1>Our Expertise</h1>
+        <p>Discover our specialized services and technical capabilities that drive digital innovation and business growth.</p>
+      </div>
+    </section>
+    <section>
+      <div class="container">
+        <div class="skills-grid">
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            <h3>WordPress Experts</h3>
+            <p>Custom WordPress development, theme customization, and plugin development for powerful, scalable websites.</p>
+            <div class="features">
+              <h4>Services Include:</h4>
+              <ul>
+                <li>Custom Theme Development</li>
+                <li>Plugin Development</li>
+                <li>Site Migration & Optimization</li>
+                <li>E-commerce Integration</li>
+              </ul>
+            </div>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+            </svg>
+            <h3>Frontend Development</h3>
+            <p>Modern, responsive web applications built with cutting-edge technologies and best practices.</p>
+            <div class="features">
+              <h4>Technologies:</h4>
+              <ul>
+                <li>React & Next.js</li>
+                <li>Vue.js & Angular</li>
+                <li>HTML5, CSS3, JavaScript</li>
+                <li>Responsive Design</li>
+              </ul>
+            </div>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-5 14H4v-4h11v4zm0-5H4V9h11v4zm5 5h-4V9h4v9z"/>
+            </svg>
+            <h3>Backend Development</h3>
+            <p>Robust server-side solutions, APIs, and database design for scalable applications.</p>
+            <div class="features">
+              <h4>Technologies:</h4>
+              <ul>
+                <li>Node.js & Express</li>
+                <li>Python & Django</li>
+                <li>PHP & Laravel</li>
+                <li>Database Design</li>
+              </ul>
+            </div>
+          </div>
+          <div class="skill-item">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+            </svg>
+            <h3>Digital Design</h3>
+            <p>Creative design solutions including UI/UX design, branding, and digital marketing materials.</p>
+            <div class="features">
+              <h4>Services Include:</h4>
+              <ul>
+                <li>UI/UX Design</li>
+                <li>Brand Identity</li>
+                <li>Logo Design</li>
+                <li>Marketing Materials</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <div class="footer-col">
+        <h3>Trionova Corp.</h3>
+        <p>Where three friends' passion for digital excellence comes alive.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="team.html">Our Team</a></li>
+          <li><a href="projects.html">Our Projects</a></li>
+          <li><a href="works.html">Our Works</a></li>
+          <li><a href="expertise.html">Expertise</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Connect With Us</h3>
+        <div class="social-links">
+          <a href="https://www.facebook.com/profile.php?id=61576866764492" target="_blank">Facebook</a>
+          <a href="mailto:teamtrionovacorp@gmail.com" target="_blank">Gmail</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>&copy; 2025 Trionova Corp. All rights reserved.</p>
+    </div>
+  </footer>
+  <!-- Scroll-to-Top Button -->
+  <button id="scrollTopBtn" title="Go to top" style="display:none;position:fixed;bottom:32px;right:32px;z-index:999;background:var(--accent);color:#fff;border:none;border-radius:50%;width:48px;height:48px;box-shadow:0 2px 8px rgba(37,99,235,0.13);font-size:1.5rem;cursor:pointer;transition:background 0.2s;">↑</button>
+  <script>
+    // Scroll-to-top button logic
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 300) {
+        scrollTopBtn.style.display = 'block';
+      } else {
+        scrollTopBtn.style.display = 'none';
+      }
+    });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // Dark mode functionality
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const htmlElement = document.documentElement;
+    
+    // Check for saved theme preference or default to light mode
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    htmlElement.setAttribute('data-theme', savedTheme);
+    
+    // Toggle dark mode
+    darkModeToggle.addEventListener('click', () => {
+      const currentTheme = htmlElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      
+      htmlElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  </script>
+</body>
+</html>

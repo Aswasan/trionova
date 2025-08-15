@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trionova Corp. | Privacy Policy</title>
+    <style>
+        /* Basic Resets & Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box; /* Ensures padding and border are included in the element's total width and height */
+        }
+
+        /* Define CSS Variables for easy theme switching */
+        :root {
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --header-bg: #fff;
+            --card-bg: #f9f9f9;
+            --card-shadow: rgba(0,0,0,0.05);
+            --primary-color: #007bff;
+            --primary-hover: #0056b3;
+            --footer-bg: #2c3e50;
+            --footer-text: #ecf0f1;
+            --footer-link-hover: #007bff;
+            --footer-border: #444;
+            --logo-filter-light: grayscale(100%) opacity(0.7); /* Grayscale for light mode logos */
+            --logo-filter-hover-light: grayscale(0%) opacity(1); /* Color for light mode logos on hover */
+            --invert-filter: none; /* No inversion by default */
+        }
+
+        /* Dark Mode styles */
+        body.dark-mode {
+            --bg-color: #1a1a2e;
+            --text-color: #e0e0e0;
+            --header-bg: #16213e;
+            --card-bg: #1f2746;
+            --card-shadow: rgba(0,0,0,0.3);
+            --primary-color: #6a0572; /* Darker primary for contrast */
+            --primary-hover: #8e0099;
+            --footer-bg: #0f182b;
+            --footer-text: #e0e0e0;
+            --footer-link-hover: #6a0572;
+            --footer-border: #3a3a5a;
+            --logo-filter-light: brightness(0) invert(1); /* Make light logos white in dark mode */
+            --logo-filter-hover-light: brightness(0) invert(1);
+            --invert-filter: invert(1) hue-rotate(180deg); /* General inversion for images not specifically styled */
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden; /* Prevent horizontal scroll due to off-screen nav */
+            transition: background-color 0.3s ease, color 0.3s ease; /* Smooth transition for theme change */
+        }
+
+        /* Helper class to prevent body scrolling when navigation is open */
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        /* .container class for overall content width */
+        .container {
+            width: 90%;
+            max-width: 1200px; /* Increased max-width for wider content on larger screens */
+            margin: 0 auto;
+            padding: 20px; /* Added padding to ensure spacing from edges */
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: color 0.3s ease;
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 8px;
+            transition: background 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 6px var(--card-shadow);
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Header Section */
+        header {
+            background: var(--header-bg);
+            padding: 15px 0;
+            box-shadow: 0 2px 8px var(--card-shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--text-color); /* Logo text color adapts to theme */
+            transition: color 0.3s ease;
+        }
+
+        .logo a {
+            color: inherit;
+        }
+
+        /* Dark Mode Toggle - Small size, icon only, near hamburger */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Space between toggle and hamburger */
+        }
+
+        .dark-mode-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--primary-color);
+            color: var(--text-color); /* Text color not used here, but kept for consistency */
+            width: 40px; /* Fixed width and height for a small square/circle */
+            height: 40px;
+            border-radius: 50%; /* Make it circular */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 2px 5px var(--card-shadow);
+            padding: 0; /* Remove padding to make it truly small */
+        }
+
+        .dark-mode-toggle:hover {
+            background: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .dark-mode-toggle svg {
+            fill: var(--primary-color); /* Icon color adapts */
+            width: 20px; /* Adjust SVG size to fit small button */
+            height: 20px;
+            transition: fill 0.3s ease;
+        }
+        .dark-mode-toggle:hover svg {
+            fill: #fff; /* Icon color on hover */
+        }
+
+        /* Hamburger Menu Icon Styling */
+        .hamburger-menu {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 35px;
+            height: 30px;
+            padding: 5px;
+            position: relative;
+            z-index: 1001;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .hamburger-menu:hover {
+            background-color: var(--card-bg); /* Light background on hover */
+        }
+
+        .hamburger-menu .bar {
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-color); /* Bar color adapts to theme */
+            border-radius: 2px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Navigation Links (Full-screen overlay) */
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95); /* Dark semi-transparent overlay */
+            z-index: 999;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+        }
+
+        .nav-links.active {
+            transform: translateX(0);
+        }
+
+        .nav-links ul {
+            list-style: none;
+            text-align: center;
+            padding: 0;
+        }
+
+        .nav-links ul li {
+            margin: 25px 0;
+        }
+
+        .nav-links ul li a {
+            color: #fff;
+            font-size: 1.8em;
+            padding: 10px 20px;
+            display: block;
+            border-radius: 8px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Hover effect for navigation links */
+        .nav-links ul li a:hover {
+            background-color: var(--primary-color); /* Matches active/primary color */
+            color: #fff; /* Text remains white on hover */
+        }
+
+        /* Hamburger menu active state animations (transforms to 'X') */
+        .hamburger-menu.active .bar:nth-child(1) {
+            transform: translateY(11px) rotate(45deg);
+        }
+
+        .hamburger-menu.active .bar:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-menu.active .bar:nth-child(3) {
+            transform: translateY(-11px) rotate(-45deg);
+        }
+
+        /* Hero Section - Privacy Policy Specific */
+        .privacy-hero-section {
+            background: linear-gradient(rgba(0, 123, 255, 0.8), rgba(0, 123, 255, 0.8)), url('https://placehold.co/1500x600/007bff/ffffff?text=Privacy+Policy') no-repeat center center/cover;
+            color: #fff;
+            text-align: center;
+            padding: 120px 0;
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            margin: 20px auto;
+            box-shadow: 0 4px 15px var(--card-shadow);
+            filter: var(--invert-filter); /* Apply general inversion for hero image */
+        }
+
+        .privacy-hero-section h1 {
+            font-size: 3.8em;
+            margin-bottom: 25px;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .privacy-hero-section p {
+            font-size: 1.4em;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.5;
+        }
+
+        /* General Section Styling - Modified to remove "divided box" appearance */
+        .privacy-content-section {
+            padding: 80px 0; /* Keep internal padding */
+            text-align: center;
+            background-color: var(--bg-color); /* Match body background */
+            margin: 0; /* Remove horizontal margin */
+            border-radius: 0; /* Remove border-radius */
+            box-shadow: none; /* Remove box-shadow */
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Add spacing between sections */
+        .privacy-content-section {
+            margin-bottom: 40px; /* Add consistent vertical spacing */
+        }
+        /* Remove margin from the last section */
+        .privacy-content-section:last-of-type { /* Assuming this is the last section before the footer */
+            margin-bottom: 0;
+        }
+
+
+        .privacy-content-section h2 {
+            font-size: 3em;
+            margin-bottom: 50px;
+            color: var(--text-color); /* Heading color adapts */
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .privacy-content-section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Privacy Policy Content */
+        .privacy-article {
+            max-width: 800px; /* Narrower content for readability */
+            margin: 0 auto;
+            text-align: left;
+            padding: 0 20px;
+        }
+
+        .privacy-article h3 {
+            font-size: 1.8em;
+            color: var(--primary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .privacy-article p, .privacy-article ul, .privacy-article ol {
+            font-size: 1.1em;
+            color: var(--text-color);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .privacy-article ul, .privacy-article ol {
+            padding-left: 25px;
+        }
+
+        .privacy-article li {
+            margin-bottom: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: var(--footer-text);
+            padding: 60px 0 25px;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            box-shadow: 0 -2px 8px var(--card-shadow);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            text-align: left;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 280px;
+            margin: 20px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.6em;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+        }
+
+        .footer-col p {
+            font-size: 0.95em;
+            line-height: 1.6;
+            color: var(--footer-text);
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            color: var(--footer-text);
+            transition: color 0.3s ease;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--footer-link-hover);
+        }
+
+        .social-links a {
+            display: inline-block;
+            color: var(--footer-text);
+            margin-right: 20px;
+            font-size: 1.2em;
+            transition: color 0.3s ease, transform 0.2s ease;
+        }
+
+        .social-links a:hover {
+            color: var(--footer-link-hover);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid var(--footer-border);
+            padding-top: 25px;
+            font-size: 0.9em;
+            color: var(--footer-text);
+        }
+
+        /* Scroll-to-Top Link (Now a "word" instead of a "button") */
+        #scrollTopLink {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 8px 15px; /* Adjust padding to fit text */
+            border-radius: 5px; /* Rounded rectangular shape */
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 8px var(--card-shadow);
+            z-index: 900; /* Below nav but above other content */
+        }
+
+        #scrollTopLink.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #scrollTopLink:hover {
+            transform: translateY(-3px);
+            background-color: var(--primary-hover);
+        }
+
+        /* Dark Mode specific style for Scroll-to-Top link */
+        body.dark-mode #scrollTopLink {
+            background-color: #ffffff; /* White background in dark mode */
+            color: var(--text-color); /* Text color from dark mode variables */
+            box-shadow: 0 4px 8px rgba(255,255,255,0.1); /* Lighter shadow for contrast */
+        }
+
+        body.dark-mode #scrollTopLink:hover {
+            background-color: #e0e0e0; /* Slightly darker white on hover in dark mode */
+            color: var(--text-color);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1023px) { /* Applies to screens smaller than 1024px */
+            .privacy-hero-section h1 {
+                font-size: 3em;
+            }
+            .privacy-hero-section p {
+                font-size: 1.2em;
+            }
+            .privacy-content-section h2 {
+                font-size: 2.5em;
+            }
+            .privacy-article h3 {
+                font-size: 1.6em;
+            }
+        }
+
+        @media (max-width: 767px) { /* Applies to screens smaller than 768px */
+            .container {
+                width: 95%; /* Wider container on smaller screens */
+            }
+            .privacy-hero-section {
+                padding: 80px 0;
+                min-height: 450px;
+            }
+            .privacy-hero-section h1 {
+                font-size: 2.5em;
+                margin-bottom: 15px;
+            }
+            .privacy-hero-section p {
+                font-size: 1.1em;
+                margin-bottom: 30px;
+            }
+
+            .privacy-content-section {
+                padding: 60px 0;
+            }
+
+            .privacy-content-section h2 {
+                font-size: 2em;
+                margin-bottom: 40px;
+            }
+
+            /* On small screens, keep section backgrounds and margins to create boxes */
+            .privacy-content-section {
+                background-color: var(--header-bg);
+                margin: 20px auto;
+                border-radius: 15px;
+                box-shadow: 0 4px 15px var(--card-shadow);
+            }
+
+            .footer-content {
+                flex-direction: column; /* Stack footer columns */
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .footer-col {
+                min-width: unset; /* Remove min-width */
+                margin: 15px 0;
+            }
+
+            .footer-col ul {
+                padding: 0;
+            }
+        }
+
+        @media (max-width: 479px) { /* Specific adjustments for very small screens */
+            .logo {
+                font-size: 1.5em;
+            }
+            .privacy-hero-section h1 {
+                font-size: 2em;
+            }
+            .privacy-hero-section p {
+                font-size: 0.95em;
+            }
+            .privacy-content-section h2 {
+                font-size: 1.8em;
+            }
+            .nav-links ul li a {
+                font-size: 1.4em;
+            }
+            .header-actions { /* Adjust gap for very small screens if needed */
+                gap: 10px;
+            }
+            .dark-mode-toggle {
+                width: 35px; /* Slightly smaller for very small screens */
+                height: 35px;
+            }
+            .dark-mode-toggle svg {
+                width: 18px; /* Adjust SVG size */
+                height: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <a href="index.html">Trionova Corp.</a> <!-- Link back to main page -->
+            </div>
+            <div class="header-actions">
+                <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+                    <!-- Sun icon for light mode (default) -->
+                    <svg class="sun-icon" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.477 5.755a.75.75 0 01.758.113l1.173 1.173a.75.75 0 01-1.06 1.06L7.175 6.927a.75.75 0 01.113-1.06zM2.25 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75zM5.755 16.523a.75.75 0 01-.113.758l-1.173 1.173a.75.75 0 01-1.06-1.06l1.173-1.173a.75.75 0 01.113-.758zM12 18.75a.75.75 0 01-.75.75v2.25a.75.75 0 011.5 0v-2.25a.75.75 0 01-.75-.75zM16.523 18.245a.75.75 0 01-.758.113l-1.173 1.173a.75.75 0 011.06 1.06l1.173-1.173a.75.75 0 01-.113-1.06zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5h2.25a.75.75 0 01.75.75zM18.245 7.477a.75.75 0 01.113-.758l1.173-1.173a.75.75 0 01-1.06-1.06l-1.173 1.173a.75.75 0 01-.113.758zM12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>
+                    </svg>
+                    <!-- Moon icon for dark mode (hidden by default, shown by JS/CSS) -->
+                    <svg class="moon-icon" style="display: none;" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M9.544 2.879a.75.75 0 01.758.113l1.173 1.173a.75.75 0 01-1.06 1.06L9.242 4.052a.75.75 0 01.113-1.06zM2.25 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75zM5.755 16.523a.75.75 0 01-.113.758l-1.173 1.173a.75.75 0 01-1.06-1.06l1.173-1.173a.75.75 0 01.113-.758zM12 18.75a.75.75 0 01-.75.75v2.25a.75.75 0 011.5 0v-2.25a.75.75 0 01-.75-.75zM16.523 18.245a.75.75 0 01-.758.113l-1.173 1.173a.75.75 0 011.06 1.06l1.173-1.173a.75.75 0 01-.113-1.06zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5h2.25a.75.75 0 01.75.75zM18.245 7.477a.75.75 0 01.113-.758l1.173-1.173a.75.75 0 01-1.06-1.06l-1.173 1.173a.75.75 0 01-.113.758zM12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"/>
+                    </svg>
+                </button>
+                <div class="hamburger-menu">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+            <!-- Navigation Links: Updated to link to index.html, about-us.html, and privacy-policy.html -->
+            <nav class="nav-links">
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#our-team">Our Team</a></li>
+                    <li><a href="index.html#project-logos">Our Projects</a></li>
+                    <li><a href="index.html#our-works">Our Works</a></li>
+                    <li><a href="index.html#expertise">Expertise</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="about-us.html">About Us</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Privacy Policy Hero Section -->
+        <section id="privacy-policy-hero" class="privacy-hero-section">
+            <div class="container">
+                <h1>Privacy Policy</h1>
+                <p>Your privacy is important to us. This policy explains how we collect, use, and protect your data.</p>
+            </div>
+        </section>
+
+        <!-- Privacy Content Section -->
+        <section id="policy-details" class="privacy-content-section">
+            <div class="privacy-article">
+                <h2>Our Commitment to Your Privacy</h2>
+                <p>This Privacy Policy describes how Trionova Corp. collects, uses, and discloses information, and what choices you have with respect to the information. This Policy applies to information we collect when you use our website, products, and services (collectively, the "Services").</p>
+
+                <h3>Information We Collect</h3>
+                <p>We collect information to provide better services to all our users. The types of information we collect include:</p>
+                <ul>
+                    <li>**Personal Information:** Such as your name, email address, phone number, and any other information you voluntarily provide to us when you fill out forms, subscribe to newsletters, or contact us.</li>
+                    <li>**Usage Data:** Information about how you access and use the Services, including your IP address, browser type, operating system, referral URLs, pages viewed, and the dates and times of your visits.</li>
+                    <li>**Cookies and Tracking Technologies:** We use cookies and similar tracking technologies to track the activity on our Service and hold certain information.</li>
+                </ul>
+
+                <h3>How We Use Your Information</h3>
+                <p>We use the collected information for various purposes, including:</p>
+                <ul>
+                    <li>To provide and maintain our Service.</li>
+                    <li>To notify you about changes to our Service.</li>
+                    <li>To allow you to participate in interactive features of our Service when you choose to do so.</li>
+                    <li>To provide customer support.</li>
+                    <li>To gather analysis or valuable information so that we can improve our Service.</li>
+                    <li>To monitor the usage of our Service.</li>
+                    <li>To detect, prevent and address technical issues.</li>
+                    <li>To provide you with news, special offers and general information about other goods, services and events which we offer that are similar to those that you have already purchased or enquired about unless you have opted not to receive such information.</li>
+                </ul>
+
+                <h3>Data Security</h3>
+                <p>The security of your data is important to us, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While we strive to use commercially acceptable means to protect your Personal Data, we cannot guarantee its absolute security.</p>
+
+                <h3>Your Data Protection Rights</h3>
+                <p>Depending on your location, you may have the following data protection rights:</p>
+                <ul>
+                    <li>The right to access, update or to delete the information we have on you.</li>
+                    <li>The right of rectification.</li>
+                    <li>The right to object.</li>
+                    <li>The right of restriction.</li>
+                    <li>The right to data portability.</li>
+                    <li>The right to withdraw consent.</li>
+                </ul>
+                <p>We aim to take reasonable steps to allow you to correct, amend, delete, or limit the use of your Personal Data. If you wish to be informed what Personal Data we hold about you and if you want it to be removed from our systems, please contact us.</p>
+
+                <h3>Changes to This Privacy Policy</h3>
+                <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. We will let you know via email and/or a prominent notice on our Service, prior to the change becoming effective and update the "effective date" at the top of this Privacy Policy.</p>
+                <p>You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.</p>
+
+                <h3>Contact Us</h3>
+                <p>If you have any questions about this Privacy Policy, please contact us:</p>
+                <ul>
+                    <li>By email: info@trionovacorp.com</li>
+                    <li>By visiting this page on our website: <a href="index.html#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>Trionova Corp.</h3>
+                    <p>Turning your visions into digital realities. Partner with the three friends who build with passion.</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#our-team">Our Team</a></li>
+                        <li><a href="index.html#project-logos">Our Projects</a></li>
+                        <li><a href="index.html#our-works">Our Works</a></li>
+                        <li><a href="index.html#expertise">Expertise</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                        <li><a href="about-us.html">About Us</a></li>
+                        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links">
+                        <!-- Placeholder social media links -->
+                        <a href="#" target="_blank">Facebook</a>
+                        <a href="#" target="_blank">LinkedIn</a>
+                        <a href="#" target="_blank">Twitter</a>
+                        <a href="#" target="_blank">Instagram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Trionova Corp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll-to-Top Link -->
+    <div id="scrollTopLink">Top</div>
+
+    <!-- JavaScript is embedded directly here -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburgerMenu = document.querySelector('.hamburger-menu');
+            const navLinks = document.querySelector('.nav-links');
+            const navLinksUl = document.querySelector('.nav-links ul');
+            const scrollTopLink = document.getElementById('scrollTopLink');
+            const darkModeToggle = document.getElementById('darkModeToggle');
+            const body = document.body;
+            const sunIcon = darkModeToggle.querySelector('.sun-icon');
+            const moonIcon = darkModeToggle.querySelector('.moon-icon');
+
+            // --- Hamburger Menu Logic ---
+            function toggleMenu() {
+                hamburgerMenu.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                body.classList.toggle('no-scroll');
+            }
+
+            hamburgerMenu.addEventListener('click', toggleMenu);
+
+            navLinksUl.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    // Check if it's an internal link on the same page or external
+                    const href = e.target.getAttribute('href');
+                    if (href.startsWith('#') || href.includes('index.html#') || href.includes('about-us.html#') || href.includes('privacy-policy.html#')) {
+                        // If it's an anchor link on the same page or to another internal page, close menu
+                        hamburgerMenu.classList.remove('active');
+                        navLinks.classList.remove('active');
+                        body.classList.remove('no-scroll');
+                    }
+                    // For direct page links without a hash, just let the default navigation happen
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                    toggleMenu();
+                }
+            });
+
+            // --- Smooth Scroll for Internal Links (adjusted for multi-page site) ---
+            document.querySelectorAll('a[href^="#"], a[href*="index.html#"], a[href*="about-us.html#"], a[href*="privacy-policy.html#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    let targetId = '';
+                    let targetElement;
+
+                    // Determine if the link is an anchor on the current page
+                    if (href.startsWith('#') && window.location.pathname.endsWith(this.closest('body').ownerDocument.location.pathname.split('/').pop())) {
+                        targetId = href;
+                        targetElement = document.querySelector(targetId);
+                    }
+                    // Determine if the link is an anchor on another page (e.g., index.html#home from about-us.html)
+                    else if (href.includes('#')) {
+                        const parts = href.split('#');
+                        const page = parts[0];
+                        const hash = '#' + parts[1];
+
+                        // If the link is for the current page and has a hash, handle smooth scroll
+                        if (page === '' || window.location.pathname.endsWith(page)) {
+                             targetId = hash;
+                             targetElement = document.querySelector(targetId);
+                        }
+                    }
+
+                    if (targetElement) {
+                        e.preventDefault(); // Prevent default only if we're doing a smooth scroll on the same page
+                        const headerOffset = document.querySelector('header').offsetHeight;
+                        const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+                        const offsetPosition = elementPosition - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // --- Scroll-to-Top Logic ---
+            const scrollThreshold = 300; // Pixels to scroll before showing "Top" link
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > scrollThreshold) {
+                    scrollTopLink.classList.add('visible');
+                } else {
+                    scrollTopLink.classList.remove('visible');
+                }
+            });
+
+            scrollTopLink.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // --- Dark Mode Logic ---
+            // Function to apply theme based on preference
+            function applyTheme(isDark) {
+                if (isDark) {
+                    body.classList.add('dark-mode');
+                    sunIcon.style.display = 'none';
+                    moonIcon.style.display = 'inline-block';
+                } else {
+                    body.classList.remove('dark-mode');
+                    sunIcon.style.display = 'inline-block';
+                    moonIcon.style.display = 'none';
+                }
+            }
+
+            // Check for saved theme preference or set default
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                applyTheme(true);
+            } else {
+                applyTheme(false); // Default to light mode if no preference or 'light'
+            }
+
+            // Toggle dark mode on button click
+            darkModeToggle.addEventListener('click', () => {
+                const isDark = body.classList.contains('dark-mode');
+                applyTheme(!isDark);
+                localStorage.setItem('theme', !isDark ? 'dark' : 'light');
+            });
+        });
+    </script>
+</body>
+</html>
